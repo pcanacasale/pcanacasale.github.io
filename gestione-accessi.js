@@ -12,7 +12,7 @@
 const GA_GRUPPI = [
   ['Principali', [['volontari', 'Volontari'], ['modifica_volontari', 'Modifica volontari'], ['documenti', 'Documenti volontari'], ['documenti_volontari', 'Vedere archivio documenti volontari'], ['interventi', 'Interventi']]],
   ['Logistica', [['mezzi', 'Mezzi'], ['dotazioni', 'Dotazioni'], ['pianicarico', 'Piani di carico'], ['tlc', 'TLC']]],
-  ['Strumenti', [['postazioni', 'Postazioni'], ['galleria', 'Galleria'], ['editor_pdf', 'Editor PDF base'], ['editor_pdf_completo', 'Editor PDF completo'], ['convocazioni', 'Convocazioni (vede)'], ['convocazioni_gestione', 'Convocazioni: crea e gestisce liste'], ['eventi', 'Eventi'], ['sci', 'S.C.I. (Sistema di Comunicazione Interattivo)']]],
+  ['Strumenti', [['postazioni', 'Postazioni'], ['galleria', 'Galleria'], ['editor_pdf', 'Editor PDF base'], ['editor_pdf_completo', 'Editor PDF completo'], ['convocazioni', 'Convocazioni (vede)'], ['convocazioni_gestione', 'Convocazioni: crea e gestisce liste'], ['comunicazioni', 'Comunicazioni (invii, letture, risposte)'], ['eventi', 'Eventi'], ['sci', 'S.C.I. (Sistema di Comunicazione Interattivo)']]],
   ['Amministrazione', [['visite', 'Visite mediche'], ['formazione', 'Formazione'], ['aggiornamento_dati', 'Aggiornamento dati'], ['statistiche', 'Statistiche'], ['elenchi', 'Elenchi'], ['gestione_segnalazioni', 'Gestione segnalazioni'], ['richieste', 'Richieste'], ['db', 'DB avanzato'], ['accessi', 'Registro accessi'], ['impostazioni', 'Impostazioni'], ['referenti', 'Referenti (caposquadra, coordinatore, segreteria)']]],
   ['Bot Telegram', [['bot_segnalazioni', 'Riceve le segnalazioni del bot'], ['bot_avvisi_tecnici', 'Riceve gli avvisi tecnici'], ['bot_interventi', 'Registra interventi dal bot (serve anche Interventi)']]],
 ];
@@ -34,6 +34,7 @@ const GA_DESCR = {
   editor_pdf_completo: 'Anche modelli e firme a distanza',
   convocazioni: 'Vede il generatore di convocazioni e lo storico',
   convocazioni_gestione: 'Crea convocazioni e gestisce le liste dei destinatari',
+  comunicazioni: 'Traccia le comunicazioni ai volontari: mail, posta, lettura e risposta',
   eventi: 'Esercitazioni, corsi ed emergenze, con foglio firma',
   sci: 'Bot Telegram: messaggi, fotosegnalazioni, mappa, iscritti',
   visite: 'Visite mediche',

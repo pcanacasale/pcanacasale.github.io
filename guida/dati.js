@@ -20,7 +20,7 @@ const GUIDA = {
   percorsi: {
     volontari: { titolo:"Sono un volontario", breve:"Volontari", icona:"ti-user", nota:"Entrare, vedere la tua scheda, aggiornare i dati e usare il bot Telegram." },
     staff:     { titolo:"Gestisco l'Area Riservata", breve:"Staff", icona:"ti-users", nota:"Volontari, interventi, eventi, logistica e amministrazione.",
-      ordine:["benvenuto-staff","accesso","home-staff","volontari","interventi","mezzi","dotazioni","pianicarico","tlc","postazioni","galleria","editorpdf","convocazioni","eventi","sci","visite","formazione","aggiornamento-dati","verifica-piattaforme","statistiche","elenchi","richieste","db","accessi","gestione-accessi","impostazioni"] }
+      ordine:["benvenuto-staff","accesso","home-staff","volontari","interventi","mezzi","dotazioni","pianicarico","tlc","postazioni","galleria","editorpdf","convocazioni","comunicazioni","eventi","sci","visite","formazione","aggiornamento-dati","verifica-piattaforme","statistiche","elenchi","richieste","db","accessi","gestione-accessi","impostazioni"] }
   }
 };
 
@@ -234,7 +234,7 @@ const PAGINE = [
   intro:"Benvenuto nella parte di gestione dell'Area Riservata. Prima di entrare nelle singole pagine, ti spiego come è organizzato il menu e chi vede cosa.",
   schermo: () => app("altro","Home", `<div class="m-pop" data-h="altroMenu">
       <div class="m-pop-g"><b>Logistica</b><span>Mezzi</span><span>Dotazioni</span><span>Piani di carico</span><span>TLC</span></div>
-      <div class="m-pop-g"><b>Strumenti</b><span>Postazioni</span><span>Galleria</span><span>Editor PDF</span><span>Generatore convocazioni</span><span>Eventi</span><span>S.C.I.</span></div>
+      <div class="m-pop-g"><b>Strumenti</b><span>Postazioni</span><span>Galleria</span><span>Editor PDF</span><span>Generatore convocazioni</span><span>Comunicazioni</span><span>Eventi</span><span>S.C.I.</span></div>
       <div class="m-pop-g"><b>Amministrazione</b><span>Visite mediche</span><span>Formazione</span><span>Aggiornamento dati</span><span>Statistiche</span><span>Elenchi</span><span>Richieste</span><span>DB</span><span>Registro accessi</span><span>Gestione accessi</span><span>Impostazioni</span></div></div>`),
   passi:[
     {t:"La barra in alto", d:"Home, Volontari e Interventi, le pagine più usate, sono sempre in vista. Dal telefono sono nella barra in basso.", h:"menu",
@@ -481,6 +481,26 @@ const PAGINE = [
      v:"Se è un modulo che usi spesso, salvalo come modello: la prossima volta lo ritrovi pronto, con i campi già al loro posto."},
     {t:"Firma a distanza", d:"Metti un campo Firma a distanza e premi Invia in firma: crei un link valido 24 ore, 48, 72 o 7 giorni, da mandare via WhatsApp o email.", h:"invia",
      v:"Se deve firmare qualcuno che non è lì, metti un campo Firma a distanza e premi Invia in firma. Scegli quanto deve durare il link, da ventiquattro ore a sette giorni, e lo mandi via WhatsApp o email. Quella persona firma dal telefono, senza account."}
+  ]
+},
+{
+  id:"comunicazioni", percorso:["staff"], titolo:"Comunicazioni", icona:"ti-mail-opened",
+  perche:"Tiene traccia di una comunicazione ai volontari: invio per mail o posta, lettura e risposta.",
+  chi:"Chi ha il permesso Comunicazioni.", video:"",
+  intro:"Comunicazioni serve a sapere, volontario per volontario, a chi è arrivata una lettera importante, chi l'ha letta e chi ha risposto.",
+  schermo: () => app("altro","Comunicazioni", `
+    <div class="m-box" data-h="testata"><div class="m-box-t">Lettera ai volontari · 30/11/2026</div><div class="m-riga">12 mail · 5 posta · 9 lette · 4 risposte</div></div>
+    <div class="m-box" data-h="spunte"><div class="m-box-t">Volontari</div><div class="m-riga">Rossi Mario · ☑ Mail ☐ Posta ☑ Letta ☐ Risposta</div><div class="m-riga">Bianchi Luca · ☐ Mail ☑ Posta ☐ Letta ☐ Risposta</div></div>
+    <div class="m-azioni">${btn("Esporta Excel (CSV)","esporta","grigio")}${btn("Nuova comunicazione","nuova")}</div>`),
+  passi:[
+    {t:"Nuova comunicazione", d:"Nuova comunicazione: scrivi l'oggetto. Data e descrizione si possono cambiare dopo.", h:"nuova",
+     v:"Premi Nuova comunicazione e scrivi l'oggetto, per esempio il titolo della lettera. La data e una breve descrizione le puoi sistemare dopo."},
+    {t:"Come è stata inviata", d:"Per ogni volontario spunta Mail e/o Posta.", h:"spunte",
+     v:"Nell'elenco dei volontari spunti come gli hai mandato la comunicazione: per mail, per posta, o tutte e due. Si salva da solo."},
+    {t:"Lettura e risposta", d:"Spunta Letta e Risposta: la data di oggi si mette da sola e si può correggere. Nel riquadro a destra scrivi il testo della risposta.", h:"spunte",
+     v:"Quando sai che l'ha letta spunti Letta, e quando risponde spunti Risposta. La data di oggi si mette da sola, ma puoi cambiarla. Nel riquadro accanto scrivi cosa ha risposto."},
+    {t:"Chi manca", d:"I filtri in alto mostrano chi non l'ha ricevuta, chi non l'ha letta e chi non ha risposto. Esporta Excel scarica l'elenco completo.", h:"esporta",
+     v:"Con i filtri in alto vedi subito chi manca: a chi non è stata inviata, chi non l'ha letta, chi non ha risposto. E con Esporta scarichi tutto in un foglio Excel."}
   ]
 },
 {

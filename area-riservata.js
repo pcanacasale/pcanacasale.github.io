@@ -272,6 +272,7 @@ const NAV_VOCI = [
   { id:'siGalleria',        label:'Galleria',           ic:'image',   sez:'Strumenti',       ruoli:NAV_RUOLI_TUTTI },
   { id:'siEditorPdf',       label:'Editor PDF',         ic:'file',    sez:'Strumenti',       ruoli:NAV_RUOLI_STAFF },
   { id:'siConvocazioni',    label:'Generatore convocazioni', ic:'send', sez:'Strumenti',      ruoli:NAV_RUOLI_STAFF },
+  { id:'siComunicazioni',   label:'Comunicazioni',      ic:'inbox',   sez:'Strumenti',       ruoli:NAV_RUOLI_STAFF },
   { id:'siEventi',          label:'Eventi',             ic:'alert',   sez:'Strumenti',       ruoli:NAV_RUOLI_STAFF },
   { id:'siSci',             label:'S.C.I.',             ic:'chat',    sez:'Strumenti',       ruoli:NAV_RUOLI_STAFF },
   { id:'siVisite',          label:'Visite mediche',     ic:'heart',   sez:'Amministrazione', ruoli:NAV_RUOLI_STAFF },
@@ -432,7 +433,7 @@ function avviaDashboard() {
       'siVolontari','siInterventi','siMezzi','siTlc','siDb',
       'siRichieste','siStatistiche','siImpostazioni','siAccessi',
       'siGalleria','siEditorPdf','siSegnalazioni','siPostazioni','siDotazioni','siPianiCarico',
-      'siVisite','siFormazione','siConvocazioni','siEventi','siSci','siGestioneAccessi','siElenchi'
+      'siVisite','siFormazione','siConvocazioni','siComunicazioni','siEventi','siSci','siGestioneAccessi','siElenchi'
     ];
     allSidebarIds.forEach(function(id) {
       var el = document.getElementById(id);
@@ -464,6 +465,7 @@ function avviaDashboard() {
     if (hasPerm('galleria'))     showSi('siGalleria');
     if (hasPerm('editor_pdf'))   showSi('siEditorPdf');
     if (hasPerm('convocazioni')) showSi('siConvocazioni');
+    if (hasPerm('comunicazioni')) showSi('siComunicazioni');
     if (hasPerm('eventi'))       showSi('siEventi');
     if (hasPerm('statistiche'))  showSi('siStatistiche');
     if (hasPerm('db'))           showSi('siDb');
@@ -514,7 +516,7 @@ const PANEL_PERM = {
   volontari: ['volontari','documenti','visite'], visite: ['visite'], formazione: ['formazione'],
   interventi: ['interventi'], postazioni: ['postazioni'], dotazioni: ['dotazioni'],
   pianiCarico: ['pianicarico'], mezzi: ['mezzi'], tlc: ['tlc'], galleria: ['galleria'],
-  editorPdf: ['editor_pdf'], convocazioni: ['convocazioni'], eventi: ['eventi'], sci: ['sci','eventi','gestione_segnalazioni'], statistiche: ['statistiche'],
+  editorPdf: ['editor_pdf'], convocazioni: ['convocazioni'], comunicazioni: ['comunicazioni'], eventi: ['eventi'], sci: ['sci','eventi','gestione_segnalazioni'], statistiche: ['statistiche'],
   db: ['db'], accessi: ['accessi'], richieste: ['richieste'], impostazioni: ['impostazioni'],
   aggDati: ['aggiornamento_dati'], verificaPiattaforme: ['aggiornamento_dati'], elenchi: ['elenchi'], schedapers: ['scheda_personale'],
 };
@@ -550,6 +552,7 @@ function showPanel(name, btn) {
   if (name === 'galleria') caricaGalleria();
   if (name === 'editorPdf') caricaEditorPdf();
   if (name === 'convocazioni') caricaConvocazioni();
+  if (name === 'comunicazioni') caricaComunicazioni();
   if (name === 'eventi') caricaEventi();
   if (name === 'sci') caricaSci();
   if (name === 'schedapers') caricaSchedaPersonale();

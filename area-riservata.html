@@ -992,6 +992,15 @@ body.ep-base .ep-completo{display:none}
 .fz-gruppo-b{border-top:1px solid var(--line)}
 @media (max-width:860px){.fz-row{grid-template-columns:1fr 1fr;gap:6px 12px}.fz-row.ihead{display:none}.fz-row>.minw0{grid-column:1 / -1;grid-row:2}}
 
+/* ── comunicazioni ── */
+.cm-click{cursor:pointer}
+.cm-click:hover td{background:var(--line)}
+.cm-contatori{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.cm-tab input[type=checkbox]{width:20px;height:20px}
+.cm-tab .cm-data{display:block;margin:4px auto 0;font-size:12px;max-width:130px}
+.cm-tab .cm-testo{min-width:200px;width:100%;resize:vertical}
+.cm-tab .sub{display:block}
+
 /* ── generatore convocazioni ── */
 .cv-campi{border:1px solid var(--line);min-width:0}
 .cv-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
@@ -1238,6 +1247,7 @@ body.cv-solo-vede .cv-gestione{display:none}
     <button id="siInterventi" class="sidebar-item" onclick="navTo('interventi','Interventi',this)" style="display:none"></button>
     <button id="siSchedaPersonale" class="sidebar-item" onclick="navTo('schedapers','La mia scheda',this)" style="display:none"></button>
     <button id="siConvocazioni" class="sidebar-item" onclick="navTo('convocazioni','Generatore convocazioni',this)" style="display:none"></button>
+    <button id="siComunicazioni" class="sidebar-item" onclick="navTo('comunicazioni','Comunicazioni',this)" style="display:none"></button>
     <button id="siEventi" class="sidebar-item" onclick="navTo('eventi','Eventi',this)" style="display:none"></button>
     <button id="siSci" class="sidebar-item" onclick="navTo('sci','S.C.I.',this)" style="display:none"><span class="si-badge" id="siBadgeSci"></span></button>
     <button id="siGalleria" class="sidebar-item" onclick="navTo('galleria','Galleria',this)" style="display:none"></button>
@@ -2129,6 +2139,38 @@ body.cv-solo-vede .cv-gestione{display:none}
       <div id="fzList"><div class="loading-msg">Caricamento…</div></div>
     </div>
 
+    <!-- COMUNICAZIONI (logica in comunicazioni.js) -->
+    <div class="panel" id="panelComunicazioni">
+      <div id="cmElenco">
+        <div class="phead">
+          <div><h1>Comunicazioni</h1><p class="sub">Invio per mail e posta, conferme di lettura e risposte dei volontari</p></div>
+          <div class="pact"><button class="btn pri" onclick="cmNuova()">Nuova comunicazione</button></div>
+        </div>
+        <div id="cmElencoBox"></div>
+      </div>
+      <div id="cmDettaglio" hidden>
+        <div class="phead">
+          <div><button class="btn sm" onclick="caricaComunicazioni()">&larr; Tutte le comunicazioni</button></div>
+          <div class="pact"><button class="btn" onclick="cmEsporta()">Esporta Excel (CSV)</button><button class="btn" id="cmBtnArchivia" onclick="cmArchivia()">Archivia</button></div>
+        </div>
+        <div class="card form mb18">
+          <div class="row2"><label>Oggetto<input id="cm_oggetto"></label><label>Data invio<input id="cm_data" type="date"></label></div>
+          <label>Descrizione / riferimenti<textarea id="cm_descrizione" rows="2"></textarea></label>
+          <div class="actions"><button class="btn pri" onclick="cmSalvaTestata()">Salva</button></div>
+        </div>
+        <div class="cm-contatori mb18" id="cmContatori"></div>
+        <div class="chips mb18" id="cmFiltri">
+          <button class="chip" data-f="tutti" onclick="cmImpostaFiltro('tutti')">Tutti</button>
+          <button class="chip" data-f="noinvio" onclick="cmImpostaFiltro('noinvio')">Non inviata</button>
+          <button class="chip" data-f="nolettura" onclick="cmImpostaFiltro('nolettura')">Inviata, non letta</button>
+          <button class="chip" data-f="norisposta" onclick="cmImpostaFiltro('norisposta')">Senza risposta</button>
+          <button class="chip" data-f="risposta" onclick="cmImpostaFiltro('risposta')">Con risposta</button>
+        </div>
+        <input class="vol-form-inp mb18" id="cmCerca" placeholder="Cerca volontario o squadra…" oninput="cmRenderTabella()">
+        <div id="cmTabella"></div>
+      </div>
+    </div>
+
     <!-- EVENTI (esercitazioni ed emergenze — contenuto generato da eventi.js) -->
     <div class="panel" id="panelEventi">
       <div class="phead">
@@ -2332,7 +2374,7 @@ body.cv-solo-vede .cv-gestione{display:none}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.117.3/dist/umd/supabase.min.js"></script>
 <script src="belfiore-comuni.js?v=1"></script>
-<script src="area-riservata.js?v=221"></script>
+<script src="area-riservata.js?v=222"></script>
 <script src="ottimizza-immagine.js?v=1"></script>
 <script src="aggiornamento-dati.js?v=16"></script>
 <script src="verifica-piattaforme-core.js?v=1"></script>
@@ -2345,10 +2387,11 @@ body.cv-solo-vede .cv-gestione{display:none}
 <script src="editor-pdf.js?v=3"></script>
 <script src="formazione.js?v=19"></script>
 <script src="convocazioni.js?v=3"></script>
+<script src="comunicazioni.js?v=1"></script>
 <script src="eventi.js?v=6"></script>
 <script src="eventi-polo.js?v=2"></script>
 <script src="foglio-firma.js?v=3"></script>
-<script src="gestione-accessi.js?v=10"></script>
+<script src="gestione-accessi.js?v=11"></script>
 <script src="bot-telegram.js?v=2"></script>
 <script src="sci.js?v=2"></script>
 <script src="elenchi.js?v=2"></script>
