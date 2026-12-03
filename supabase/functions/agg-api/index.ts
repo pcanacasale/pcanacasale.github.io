@@ -185,6 +185,39 @@ const handler = withSupabase({ auth: 'none' }, async (req: Request, _ctx: any) =
     return Array.isArray(arr) && arr.length ? arr[0] : null;
   }
 
+  // Copia nella scheda del volontario (tabella volontari, quella che usa il resto dell'app)
+  // i campi anagrafici appena cambiati in agg_volontari. Solo i campi in `campi`, solo se la
+  // riga è collegata (volontario_id). Testi in maiuscolo come nell'elenco Volontari, email minuscola;
+  // indirizzo e civico diventano un solo campo. Ritorna un messaggio d'errore o ''.
+  const VERSO_VOLONTARI: Record<string, string> = {
+    cognome: 'cognome', nome: 'nome', codice_fiscale: 'codice_fiscale', data_nascita: 'data_nascita',
+    luogo_nascita: 'luogo_nascita', cap: 'cap', citta: 'citta', telefono: 'telefono', email: 'email',
+    gruppo_alpini: 'gruppo_alpini', professione: 'professione', patenti: 'patenti',
+  };
+  const MAIUSCOLI = ['cognome', 'nome', 'codice_fiscale', 'luogo_nascita', 'citta', 'indirizzo'];
+  async function copiaInVolontari(aggId: number, campi: string[]): Promise<string> {
+    const v = await getVolontario(aggId);
+    if (!v || !v.volontario_id) return '';
+    const testo = (x: unknown) => (x === null || x === undefined ? '' : String(x).trim());
+    const body: Record<string, unknown> = {};
+    for (const k of campi) {
+      const dest = VERSO_VOLONTARI[k];
+      if (!dest) continue;
+      let val: string | null = testo(v[k]) || null;
+      if (val && MAIUSCOLI.includes(dest)) val = val.toUpperCase();
+      if (val && dest === 'email') val = val.toLowerCase();
+      body[dest] = val;
+    }
+    if (campi.includes('indirizzo') || campi.includes('civico')) {
+      body.indirizzo = [testo(v.indirizzo), testo(v.civico)].filter(Boolean).join(' ').toUpperCase() || null;
+    }
+    if (!Object.keys(body).length) return '';
+    const r = await fetch(`${SUPA_URL}/rest/v1/volontari?id=eq.${v.volontario_id}`, {
+      method: 'PATCH', headers: { ...HSRVJ, Prefer: 'return=minimal' }, body: JSON.stringify(body),
+    });
+    return r.ok ? '' : 'scheda volontario: ' + await r.text();
+  }
+
   // Calcola la percentuale di completezza di un volontario (vedi SPEC:
   // pesi uguali su anagrafica / foto / carta d'identità / codice fiscale /
   // patente (se presente) / DPI valutati / verifica = VERIFICATO).
@@ -309,6 +342,7 @@ const handler = withSupabase({ auth: 'none' }, async (req: Request, _ctx: any) =
       const id = Number(payload?.id);
       const campi = payload?.campi || {};
       if (!id) return jsonResponse({ ok: false, error: 'id mancante' }, 400);
+      const prima = await getVolontario(id);
       const patch: Record<string, unknown> = { aggiornato_il: new Date().toISOString() };
       for (const k of Object.keys(campi)) {
         if (CAMPI_ANAGRAFICA_MODIFICABILI.includes(k)) patch[k] = campi[k];
@@ -319,7 +353,12 @@ const handler = withSupabase({ auth: 'none' }, async (req: Request, _ctx: any) =
       if (!r.ok) return jsonResponse({ ok: false, error: 'errore salvataggio: ' + await r.text() }, 500);
       const arr = await r.json();
       await logAttivita(master!.nome + ' ha aggiornato l\'anagrafica di ' + (arr[0]?.cognome || '') + ' ' + (arr[0]?.nome || '') + ' (agg. dati)');
-      return jsonResponse({ ok: true, volontario: arr[0] });
+      // Nella scheda del volontario solo i campi cambiati davvero (il modulo può mandarli tutti).
+      const nrm = (x: unknown) => (x === null || x === undefined) ? '' : String(x).trim();
+      const cambiati = Object.keys(patch).filter(k => !prima || nrm(prima[k]) !== nrm(patch[k]));
+      const errScheda = await copiaInVolontari(id, cambiati);
+      if (errScheda) console.error('update_anagrafica', id, errScheda);
+      return jsonResponse({ ok: true, volontario: arr[0], avviso: errScheda ? 'Dati salvati, ma la scheda del volontario non è stata aggiornata.' : undefined });
     }
 
     // ============================================================
@@ -753,6 +792,10 @@ const handler = withSupabase({ auth: 'none' }, async (req: Request, _ctx: any) =
             method: 'PATCH', headers: { ...HSRVJ, Prefer: 'return=minimal' }, body: JSON.stringify(patch),
           });
           if (!r.ok) errori.push('anagrafica: ' + await r.text());
+          else {
+            const errScheda = await copiaInVolontari(v.id, Object.keys(patch));
+            if (errScheda) errori.push(errScheda);
+          }
         }
 
         // 2) DPI: righe spuntate → agg_dpi_volontario (ha = upsert taglia, non ha = rimozione).
